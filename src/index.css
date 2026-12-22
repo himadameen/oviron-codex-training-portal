@@ -1028,8 +1028,225 @@ button:not(:disabled) { cursor: pointer; }
   margin: 0;
 }
 
-.demo-catalog-list {
-  max-width: 52rem;
+.demo-hub-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.demo-hub-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 120px;
+  padding: 14px 18px;
+}
+
+.demo-hub-stat strong {
+  font-size: 1.35rem;
+  letter-spacing: -0.04em;
+  color: var(--royal-purple-ink);
+}
+
+.demo-hub-stat span {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.demo-hub-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 300px);
+  gap: 28px;
+  align-items: start;
+}
+
+.demo-hub-main {
+  gap: 26px;
+}
+
+.demo-featured {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 22px 26px;
+  align-items: start;
+  padding: 26px 28px;
+  background: linear-gradient(135deg, var(--royal-purple-tint-soft) 0%, #fff 58%);
+  border-color: var(--royal-purple-border);
+}
+
+.demo-featured__icon {
+  width: 56px;
+  height: 56px;
+  margin-top: 4px;
+}
+
+.demo-featured__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.demo-featured h2 {
+  font-size: 1.45rem;
+  letter-spacing: -0.04em;
+  margin: 0 0 10px;
+  line-height: 1.25;
+}
+
+.demo-featured__sub {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--muted);
+  max-width: 38rem;
+}
+
+.demo-featured__topics {
+  margin-top: 18px;
+  padding-top: 16px;
+}
+
+.demo-featured__cta {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  min-width: 168px;
+  padding-top: 8px;
+}
+
+.demo-featured__cta-hint {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--muted);
+  text-align: center;
+}
+
+.demo-section-title {
+  font-size: 1.05rem;
+  letter-spacing: -0.03em;
+  margin: 0 0 14px;
+}
+
+.demo-teaser-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 14px;
+}
+
+.demo-teaser {
+  padding: 20px 22px;
+  border-style: dashed;
+  border-color: #e0d4f5;
+  background: linear-gradient(180deg, #faf9fd 0%, #fff 45%);
+}
+
+.demo-teaser__head {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 10px;
+}
+
+.demo-teaser__head > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.demo-teaser__icon {
+  flex-shrink: 0;
+}
+
+.demo-teaser h3 {
+  margin: 6px 0 0;
+  font-size: 1.08rem;
+  letter-spacing: -0.03em;
+}
+
+.demo-teaser__sub {
+  margin: 0 0 12px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.demo-teaser__chips {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.demo-guide {
+  padding: 20px 22px;
+}
+
+.demo-guide h2 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 17px;
+  letter-spacing: -0.035em;
+  margin-bottom: 4px;
+}
+
+.demo-guide ul {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 18px;
+  display: grid;
+  gap: 12px;
+}
+
+.demo-guide li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.demo-guide li > span {
+  color: var(--royal-purple-ink);
+  background: var(--royal-purple-tint);
+  border-radius: 5px;
+  padding: 3px 6px;
+  font: 700 11px/1.4 var(--mono);
+  flex-shrink: 0;
+}
+
+.demo-guide li p {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 4px 0 0;
+  line-height: 1.45;
+}
+
+.button-block {
+  width: 100%;
+  justify-content: center;
+}
+
+.demo-hub-note {
+  margin-top: 0;
+}
+
+.demo-hub-aside {
+  display: grid;
+  gap: 18px;
+  position: sticky;
+  top: calc(var(--header) + 20px);
 }
 
 .demo-back-row {
@@ -1458,13 +1675,15 @@ button:not(:disabled) { cursor: pointer; }
 }
 
 @media (max-width: 980px) {
+  .demo-hub-layout,
   .quiz-hub-layout,
   .dashboard-series-row {
     grid-template-columns: 1fr;
     gap: 24px;
   }
 
-  .quiz-hub-aside {
+  .quiz-hub-aside,
+  .demo-hub-aside {
     position: static;
   }
 
@@ -1476,6 +1695,24 @@ button:not(:disabled) { cursor: pointer; }
     flex-direction: column;
     align-items: flex-start;
     gap: 12px;
+  }
+
+  .demo-featured {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .demo-featured__cta {
+    align-items: flex-start;
+    padding-top: 0;
+  }
+
+  .demo-featured__cta-hint {
+    text-align: left;
+  }
+
+  .demo-teaser__head {
+    flex-wrap: wrap;
   }
 }
 

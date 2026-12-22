@@ -16,6 +16,7 @@ import SplashScreen from './components/SplashScreen.jsx';
 import { readProgress, saveProgress } from './utils/storage.js';
 import { scoreQuiz } from './utils/quizScoring.js';
 import { saveQuizAttempt } from './utils/quizDb.js';
+import { markSplashPlayed, shouldPlaySplash } from './utils/splashSession.js';
 const pageNames = {
   '/': 'Dashboard',
   '/topics': 'Training Topics',
@@ -42,7 +43,7 @@ export default function App() {
   const [saveFailed, setSaveFailed] = useState(false);
   const [quizDbSync, setQuizDbSync] = useState(null);
   const [quizSubmitting, setQuizSubmitting] = useState(false);
-  const [splashDone, setSplashDone] = useState(false);
+  const [splashDone, setSplashDone] = useState(() => !shouldPlaySplash());
   const { pathname } = useLocation();
   const navigate = useNavigate();
   const mainRef = useRef(null);
@@ -130,7 +131,14 @@ export default function App() {
 
   return (
     <>
-      {!splashDone && <SplashScreen onComplete={() => setSplashDone(true)} />}
+      {!splashDone && (
+        <SplashScreen
+          onComplete={() => {
+            markSplashPlayed();
+            setSplashDone(true);
+          }}
+        />
+      )}
       <div className={`app-shell${splashDone ? '' : ' app-shell--behind-splash'}`}>
       {quizSubmitting && (
         <div className="quiz-submit-overlay" role="alertdialog" aria-modal="true" aria-labelledby="quiz-submit-title" aria-busy="true">
